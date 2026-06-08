@@ -1,0 +1,21 @@
+# Core (CPU-runnable: synthetic experiments + unit tests)
+torch>=2.1.0
+numpy>=1.24.0
+scipy>=1.11.0
+tqdm>=4.66.0
+pyyaml>=6.0
+
+# LLM integration (GPU / SLURM only)
+transformers>=4.40.0,<4.50.0
+accelerate>=0.27.0
+datasets>=2.18.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+safetensors>=0.4.0
+einops>=0.7.0
+lm-eval==0.4.2
+
+# Plotting / paper artifacts
+matplotlib>=3.7.0
+pandas>=2.0.0
+seaborn>=0.13.0

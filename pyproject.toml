@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ramp-prune"
+version = "0.1.0"
+description = "RAMP: Recoverability-Aware Mask Pruning for LLMs (compensator-coupled joint pruning)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Himanshu Mishra" }]
+license = { text = "MIT" }
+keywords = ["pruning", "sparsity", "wanda", "compensation", "restorelcc", "llm", "recoverability"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "transformers>=4.40.0,<4.50.0",
+    "accelerate>=0.27.0",
+    "datasets>=2.18.0",
+    "sentencepiece>=0.2.0",
+    "safetensors>=0.4.0",
+    "einops>=0.7.0",
+]
+eval = ["lm-eval==0.4.2"]
+plot = ["matplotlib>=3.7.0", "pandas>=2.0.0"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+ramp-synthetic = "experiments.synthetic_proof:cli"
+ramp-prune = "ramp.llm.run_ramp:cli"
+
+[tool.setuptools.packages.find]
+include = ["ramp*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
